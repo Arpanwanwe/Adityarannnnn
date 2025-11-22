@@ -1,0 +1,120 @@
+================================================================================
+                    BASELINE REPORT - TriModalFusionX
+================================================================================
+
+Reference Paper:
+  Title: Deep Learning-Based Multimodal Breast Cancer Detection
+  Authors: Nithya Shankar S, Adithya R, I R Oviya, Vaishnavi S, Veena Sundari A,
+           Anagha Rajan
+  Conference: 2025 International Conference on Computational Robotics, Testing
+              and Engineering Evaluation (ICCRTEE)
+  Source: Deep_Learning-Based_Multimodal_Breast_Cancer_Detection.pdf
+
+================================================================================
+                         PER-MODALITY BASELINE RESULTS
+================================================================================
+
+MAMMOGRAPHY DATASET (MAMOS)
+---------------------------
+  Best Model:     InceptionV3
+  Test Accuracy:  83.58%
+
+  Other Models Tested:
+  - DenseNet121:     80.68%
+  - EfficientNetB0:  54.19%
+  - ResNet50:        50.33%
+
+ULTRASOUND DATASET (BUSI - Kaggle)
+----------------------------------
+  Best Model:     DenseNet121
+  Test Accuracy:  83.86%
+
+  Other Models Tested:
+  - InceptionV3:     81.33% (Train: 98.02%)
+  - ResNet50:        72.73%
+  - EfficientNetB0:  55.16%
+
+THERMOGRAPHY DATASET (Mendeley)
+-------------------------------
+  Best Model:     InceptionV3
+  Test Accuracy:  79.60%
+  Training Acc:   88.44%
+  Validation Acc: 76.39%
+
+  Other Models Tested:
+  - ResNet50:        72.92%
+  - EfficientNetB0:  71.35%
+  - DenseNet121:     70.10%
+
+================================================================================
+                              SUMMARY TABLE
+================================================================================
+
+| Modality      | Best Model   | Test Accuracy | Notes                        |
+|---------------|--------------|---------------|------------------------------|
+| Mammography   | InceptionV3  | 83.58%        | Best for dense breast tissue |
+| Ultrasound    | DenseNet121  | 83.86%        | Best overall single-modality |
+| Thermography  | InceptionV3  | 79.60%        | Lowest of three modalities   |
+
+================================================================================
+                         KEY FINDINGS FROM PAPER
+================================================================================
+
+1. MODEL SELECTION:
+   - InceptionV3 performs best for mammography and thermography due to
+     multi-scale convolutional filters
+   - DenseNet121 excels at ultrasound due to dense connectivity enabling
+     better feature reuse
+   - ResNet50 and EfficientNetB0 underperformed on all modalities
+
+2. CHALLENGES IDENTIFIED:
+   - Data availability and quality issues
+   - Imbalanced datasets (overrepresentation of benign cases)
+   - Variations in image acquisition settings
+   - High computational requirements
+
+3. CLINICAL RELEVANCE:
+   - Low inference latency (<200ms per image) suitable for real-time use
+   - Can be embedded as second-reader system alongside radiologists
+   - Particularly impactful in low-resource clinical settings
+
+4. FUTURE DIRECTIONS:
+   - Include additional validation metrics (F1 score, precision, recall)
+   - Develop domain adaptation strategies
+   - Create real-time AI-assisted diagnostic tools
+   - Improve explainability for clinical adoption
+
+================================================================================
+                         TRIMODALFUSIONX GOALS
+================================================================================
+
+TriModalFusionX aims to improve upon these single-modality baselines through:
+
+1. Cross-modal attention mechanisms to leverage complementary information
+2. Modality gating to dynamically weight each modality per sample
+3. Modality dropout for robustness to missing modalities
+4. Multi-task learning with auxiliary heads per modality
+5. Supervised contrastive learning for better feature alignment
+
+Target Performance: >85% accuracy through effective multimodal fusion
+
+================================================================================
+                              DATASETS
+================================================================================
+
+MAMOS Mammography:
+  URL: https://ibdc.dbtindia.gov.in/ibia/study_details_browse/MAMOS_1000000004/
+
+Mendeley Thermography:
+  URL: https://data.mendeley.com/datasets/mhrt4svjxc/3
+
+Kaggle BUSI Ultrasound:
+  URL: https://www.kaggle.com/datasets/aryashah2k/breast-ultrasound-images-dataset
+
+================================================================================
+
+DISCLAIMER: This is a research prototype. Not for clinical use without proper
+regulatory approval and clinical validation.
+
+Report generated for TriModalFusionX project.
+================================================================================
