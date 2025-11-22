@@ -1,0 +1,74 @@
+# TriModalFusionX Default Configuration
+# DISCLAIMER: Research prototype only - NOT for clinical use
+
+# Model Architecture
+backbone: efficientnetv2_s  # timm backbone (efficientnetv2_s, regnetx_032, resnet50)
+embed_dim: 512              # Embedding dimension
+num_classes: 2              # Number of output classes (2 for binary)
+num_heads: 8                # Number of attention heads
+num_intra_layers: 2         # Intra-modality transformer layers
+num_cross_layers: 2         # Cross-modality attention layers
+num_global_layers: 2        # Global self-attention layers
+use_gating: true            # Use modality gating
+pretrained: true            # Use pretrained backbones
+
+# Training
+epochs: 100
+batch_size: 16
+lr: 0.0001
+weight_decay: 0.01
+optimizer: adamw            # adamw, adam, sgd
+scheduler: cosine           # cosine, step, plateau
+warmup_epochs: 5
+use_sam: false              # Sharpness-Aware Minimization
+sam_rho: 0.05
+
+# Data Augmentation & Preprocessing
+img_size: 224
+normalize: true
+augmentation:
+  random_resized_crop: true
+  horizontal_flip: 0.5
+  vertical_flip: 0.1
+  rotation: 15
+  color_jitter:
+    brightness: 0.2
+    contrast: 0.2
+    saturation: 0.1
+  random_affine:
+    translate: [0.1, 0.1]
+
+# Modality Dropout (for robustness)
+modality_dropout: 0.3       # Probability of dropping modalities during training
+
+# Loss Function
+focal_alpha: 0.25           # Focal loss alpha
+focal_gamma: 2.0            # Focal loss gamma
+aux_weight: 0.2             # Auxiliary head weight
+contrastive_weight: 0.1     # Contrastive loss weight
+segmentation_weight: 0.1    # Segmentation loss weight (if masks available)
+
+# Regularization
+dropout: 0.3
+label_smoothing: 0.0
+
+# Mixed Precision
+use_amp: true               # Automatic Mixed Precision
+
+# Early Stopping
+patience: 15
+min_delta: 0.001
+
+# Checkpointing
+save_every: 10              # Save checkpoint every N epochs
+keep_best: 3                # Keep N best checkpoints
+
+# Data Loading
+num_workers: 4
+pin_memory: true
+
+# Seed
+seed: 42
+
+# Device
+device: null                # null for auto-detect, or 'cuda', 'cuda:0', 'cpu'

@@ -1,0 +1,81 @@
+# TriModalFusionX Large Configuration
+# Higher capacity model for larger datasets
+# DISCLAIMER: Research prototype only - NOT for clinical use
+
+# Model Architecture - Larger capacity
+backbone: efficientnetv2_m  # Larger backbone
+embed_dim: 768              # Larger embedding dimension
+num_classes: 2
+num_heads: 12               # More attention heads
+num_intra_layers: 3         # Deeper intra-modality
+num_cross_layers: 4         # Deeper cross-attention
+num_global_layers: 3        # Deeper global attention
+use_gating: true
+pretrained: true
+
+# Training - Adjusted for larger model
+epochs: 150
+batch_size: 8               # Smaller batch for larger model
+lr: 0.00005                 # Lower LR for larger model
+weight_decay: 0.02
+optimizer: adamw
+scheduler: cosine
+warmup_epochs: 10
+use_sam: true               # Enable SAM for better generalization
+sam_rho: 0.05
+
+# Data
+img_size: 256               # Larger images
+normalize: true
+augmentation:
+  random_resized_crop: true
+  horizontal_flip: 0.5
+  vertical_flip: 0.2
+  rotation: 20
+  color_jitter:
+    brightness: 0.3
+    contrast: 0.3
+    saturation: 0.2
+  random_affine:
+    translate: [0.15, 0.15]
+  random_erasing: 0.1
+
+# Modality Dropout
+modality_dropout: 0.4       # Higher dropout for regularization
+
+# Loss Function
+focal_alpha: 0.3
+focal_gamma: 2.0
+aux_weight: 0.3             # Higher auxiliary weight
+contrastive_weight: 0.2     # Higher contrastive weight
+segmentation_weight: 0.15
+
+# Regularization
+dropout: 0.4
+label_smoothing: 0.1
+
+# Mixed Precision
+use_amp: true
+
+# Early Stopping
+patience: 20
+min_delta: 0.0005
+
+# Checkpointing
+save_every: 5
+keep_best: 5
+
+# Data Loading
+num_workers: 8
+pin_memory: true
+
+# Seed
+seed: 42
+device: null
+
+# Notes
+# This configuration is designed for:
+# - Larger datasets (>5000 samples)
+# - Multi-GPU training (adjust batch_size accordingly)
+# - Higher accuracy requirements
+# - Longer training times
